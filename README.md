@@ -1257,7 +1257,6 @@ Configuration and theme handling refresh.
     </picture>
   </a>
   <br /><br />
-  <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fam-abdulmueed%2Ftemp-mail&label=VISITORS&labelColor=%230C0D10&countColor=%23D4FF3F" alt="Visitors" />
 </div>
 
 <br />
