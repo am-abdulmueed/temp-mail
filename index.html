@@ -1,9 +1,9 @@
 <!doctype html>
 <!----------------------------------
-    Author: Mehmet Kahya
-    Created: 17 March 2024
-    Last Updated: 28 October 2026
-    TempMail v5.0 — "Obsidian Signal" theme
+    Author: Abdul Mueed
+    Created: 7 December 2026
+    Last Updated: 7 December 2026
+    TempMail v5.1.0 — "Obsidian Signal" theme
 ---------------------------------->
 <html lang="en">
   <head>
@@ -21,9 +21,9 @@
       name="keywords"
       content="temp mail, temporary email, disposable email, fake email, burner email, 10 minute mail, geçici e-posta, geçici mail, tek kullanımlık mail"
     />
-    <meta name="author" content="Mehmet Kahya" />
+    <meta name="author" content="Abdul Mueed" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-    <link rel="canonical" href="https://mehmetkahya0.github.io/temp-mail/" />
+    <link rel="canonical" href="https://am-abdulmueed.me/temp-mail/" />
     <meta name="google-site-verification" content="g699KCTrbV4HAls_3j5GVsO-TDQ0n9pA6_N5rYYCww4" />
 
     <!-- Open Graph -->
@@ -36,8 +36,8 @@
       property="og:description"
       content="Instant disposable email address with a live inbox. No sign-up. Protect your inbox from spam."
     />
-    <meta property="og:url" content="https://mehmetkahya0.github.io/temp-mail/" />
-    <meta property="og:image" content="https://mehmetkahya0.github.io/temp-mail/images/og-image.png" />
+    <meta property="og:url" content="https://am-abdulmueed.me/temp-mail/" />
+    <meta property="og:image" content="https://am-abdulmueed.me/temp-mail/images/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="TempMail inbox with a disposable address and incoming verification emails" />
@@ -49,7 +49,7 @@
       name="twitter:description"
       content="Instant disposable email address with a live inbox. No sign-up. Protect your inbox from spam."
     />
-    <meta name="twitter:image" content="https://mehmetkahya0.github.io/temp-mail/images/og-image.png" />
+    <meta name="twitter:image" content="https://am-abdulmueed.me/temp-mail/images/og-image.png" />
 
     <!-- Structured data -->
     <script type="application/ld+json">
@@ -58,8 +58,8 @@
         "@graph": [
           {
             "@type": "WebSite",
-            "@id": "https://mehmetkahya0.github.io/temp-mail/#website",
-            "url": "https://mehmetkahya0.github.io/temp-mail/",
+            "@id": "https://am-abdulmueed.me/temp-mail/#website",
+            "url": "https://am-abdulmueed.me/temp-mail/",
             "name": "TempMail",
             "alternateName": "TempMail — Disposable Email",
             "inLanguage": ["en", "tr"]
@@ -67,14 +67,20 @@
           {
             "@type": "WebApplication",
             "name": "TempMail",
-            "url": "https://mehmetkahya0.github.io/temp-mail/",
+            "url": "https://am-abdulmueed.me/temp-mail/",
             "description": "Free temporary and disposable email addresses with a live inbox, OTP detection and multiple mailboxes. No sign-up required.",
             "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "Any",
             "browserRequirements": "Requires JavaScript",
-            "image": "https://mehmetkahya0.github.io/temp-mail/images/og-image.png",
+            "image": "https://am-abdulmueed.me/temp-mail/images/og-image.png",
             "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-            "author": { "@type": "Person", "name": "Mehmet Kahya", "url": "https://github.com/mehmetkahya0" }
+            "author": {
+              "@type": "Person",
+              "name": "Abdul Mueed",
+              "alternateName": ["am-abdulmueed", "abdulmueed", "abdul mueed", "abdulmueed dev"],
+              "url": "https://am-abdulmueed.me",
+              "sameAs": ["https://github.com/am-abdulmueed", "https://am-abdulmueed.me"]
+            }
           }
         ]
       }
@@ -95,12 +101,17 @@
     <!-- Apply saved theme before first paint (prevents flash) -->
     <script>
       (function () {
+        var LIGHT = { light: 1, paper: 1, mint: 1 };
         try {
-          var t = localStorage.getItem("theme");
-          if (!t) t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+          var t = localStorage.getItem("theme") || "";
+          if (!t || t === "system") {
+            t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+          }
           document.documentElement.setAttribute("data-theme", t);
+          document.documentElement.setAttribute("data-scheme", LIGHT[t] ? "light" : "dark");
         } catch (e) {
           document.documentElement.setAttribute("data-theme", "dark");
+          document.documentElement.setAttribute("data-scheme", "dark");
         }
         document.documentElement.classList.add("js");
       })();
@@ -158,7 +169,7 @@
             <i class="fa-solid fa-at"></i>
           </span>
           <span class="logo-word">TempMail</span>
-          <span class="app-bar-version">v5</span>
+          <span class="app-bar-version">v5.1</span>
         </a>
 
         <span class="app-bar-separator" aria-hidden="true"></span>
@@ -189,17 +200,28 @@
             <span class="lang-text">EN</span>
           </button>
 
-          <label class="theme-toggle" data-tooltip="Theme">
-            <input type="checkbox" id="theme-toggle" aria-label="Toggle dark mode" />
-            <span class="theme-toggle-track" aria-hidden="true">
-              <i class="fa-solid fa-sun"></i>
-              <i class="fa-solid fa-moon"></i>
-              <span class="theme-toggle-knob"></span>
-            </span>
-          </label>
+          <button
+            id="theme-btn"
+            class="theme-btn"
+            aria-label="Change theme"
+            aria-haspopup="dialog"
+            aria-controls="theme-pop"
+            aria-expanded="false"
+            data-tooltip="Theme"
+          >
+            <i class="fa-solid fa-palette"></i>
+          </button>
         </div>
       </nav>
     </header>
+
+    <!-- Theme picker popup -->
+    <div class="theme-pop" id="theme-pop" role="dialog" aria-label="Choose a theme" aria-hidden="true">
+      <div class="tp-head">
+        <p class="tp-title" data-i18n="theme_title">Theme</p>
+      </div>
+      <div class="tp-grid" id="tp-grid"></div>
+    </div>
 
     <div class="app-container">
       <main id="main-content" class="main-content" role="main" tabindex="-1">
@@ -485,16 +507,16 @@
           <div class="footer-brand">
             <span class="footer-word">TempMail<em>.</em></span>
             <p>
-              <span data-i18n="footer_credits">Mehmet Kahya — 2025-2026 — TempMail v5.0 — </span>
+              <span data-i18n="footer_credits">Abdul Mueed — TempMail v5.1.0 — </span>
               <a href="https://www.guerrillamail.com" target="_blank" rel="noopener noreferrer">guerrillamail.com</a>
             </p>
-            <p class="version" data-i18n="footer_release">October 2026 release</p>
+            <p class="version" data-i18n="footer_release">December 2026 release</p>
           </div>
 
           <div class="footer-right">
             <div class="social">
               <a
-                href="mailto:mehmetkahyakas5@gmail.com"
+                href="mailto:am-abdulmueed5@gmail.com"
                 target="_blank"
                 title="Email"
                 aria-label="Send email"
@@ -504,7 +526,7 @@
                 <i class="fa-regular fa-envelope"></i>
               </a>
               <a
-                href="https://github.com/mehmetkahya0"
+                href="https://github.com/am-abdulmueed"
                 target="_blank"
                 title="GitHub"
                 aria-label="GitHub profile"
@@ -513,17 +535,6 @@
                 rel="noopener noreferrer"
               >
                 <i class="fa-brands fa-github"></i>
-              </a>
-              <a
-                href="https://linkedin.com/in/mehmet-kahya-0861a4286"
-                target="_blank"
-                title="LinkedIn"
-                aria-label="LinkedIn profile"
-                data-i18n-title="aria_linkedin_profile"
-                data-i18n-aria-label="aria_linkedin_profile"
-                rel="noopener noreferrer"
-              >
-                <i class="fa-brands fa-linkedin-in"></i>
               </a>
             </div>
 
@@ -546,7 +557,7 @@
     <div id="welcomeMessage" class="welcome-message" role="dialog" aria-labelledby="welcome-title">
       <div class="welcome-message-inner">
         <div class="welcome-message-header">
-          <span class="eyebrow eyebrow-sm"><span class="eyebrow-dot"></span>v5</span>
+          <span class="eyebrow eyebrow-sm"><span class="eyebrow-dot"></span>v5.1</span>
           <h3 id="welcome-title" data-i18n="welcome_header">Welcome to TempMail</h3>
         </div>
         <div class="welcome-message-content">
@@ -670,6 +681,17 @@
           items.forEach((el) => io.observe(el));
         } else {
           items.forEach((el) => el.classList.add("in"));
+        }
+
+        // Cursor-follow rim glow on bezel cards (pointer devices only)
+        if (window.matchMedia("(hover: hover)").matches) {
+          document.querySelectorAll(".bezel").forEach((card) => {
+            card.addEventListener("pointermove", (e) => {
+              const rect = card.getBoundingClientRect();
+              card.style.setProperty("--mx", ((e.clientX - rect.left) / rect.width) * 100 + "%");
+              card.style.setProperty("--my", ((e.clientY - rect.top) / rect.height) * 100 + "%");
+            });
+          });
         }
 
         // Scroll-to-top + nav condense, driven by a sentinel instead of scroll events

@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────
 // TempMail v3 — Configuration
-// Author: Mehmet Kahya
-// Last Updated: 9 February 2026
+// Author: Abdul Mueed
+// Last Updated: December 2026
 // ─────────────────────────────────────────────
 
 // Duplicate domain/license guard (defense-in-depth)
@@ -11,7 +11,7 @@
         sessionStorage.setItem('TEMP_MAIL_DEV_OVERRIDE', '1');
     }
     const devOverride = sessionStorage.getItem('TEMP_MAIL_DEV_OVERRIDE') === '1';
-    const ALLOWED_HOST = ['mehmetkahya0.github.io', '127.0.0.1'];
+    const ALLOWED_HOST = ['am-abdulmueed.me', 'am-abdulmueed.github.io', '127.0.0.1'];
     if (!devOverride && !ALLOWED_HOST.includes(location.host) && !ALLOWED_HOST.includes(location.hostname)) {
         throw new Error('UNAUTHORIZED_HOST');
     }

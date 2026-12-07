@@ -1,10 +1,13 @@
 // ─────────────────────────────────────────────
 // TempMail v3.5 — Core Engine (Enhanced UX)
-// Author: Mehmet Kahya
+// Author: Abdul Mueed
 // Last Updated: 10 February 2026
 // ─────────────────────────────────────────────
 
 import CONFIG from './config.js';
+
+// Live copyright year — never hard-code the year again.
+const LIVE_YEAR = new Date().getFullYear();
 
 // ── License verification (layer 3) ──
 if (typeof window !== 'undefined') {
@@ -66,8 +69,9 @@ const TRANSLATIONS = {
         table_subject: "Subject",
         table_date: "Date",
         table_actions: "Actions",
-        footer_credits: "Mehmet Kahya — 2025-2026 — TempMail v5.0 — ",
-        footer_release: "October 2026 release",
+        footer_credits: `Abdul Mueed — ${LIVE_YEAR} — TempMail v5.1.0 — `,
+        theme_title: "Theme",
+        footer_release: "December 2026 release",
         hero_title: "Your inbox, <em>off the record.</em>",
         hero_sub: "Sign up anywhere without exposing your real email.",
         hero_address_label: "Your address",
@@ -292,8 +296,9 @@ const TRANSLATIONS = {
         table_subject: "Konu",
         table_date: "Tarih",
         table_actions: "İşlemler",
-        footer_credits: "Mehmet Kahya — 2025-2026 — TempMail v5.0 — ",
-        footer_release: "Ekim 2026 sürümü",
+        footer_credits: `Abdul Mueed — ${LIVE_YEAR} — TempMail v5.1.0 — `,
+        theme_title: "Tema",
+        footer_release: "December 2026 sürümü",
         hero_title: "Gelen kutun, <em>kayıt dışı.</em>",
         hero_sub: "Gerçek e-postanı paylaşmadan istediğin yere kaydol.",
         hero_address_label: "Adresin",
@@ -1405,15 +1410,12 @@ function getCommandItems() {
             group: t('cmd_palette_settings'),
             items: [
                 {
-                    name: currentLanguage === 'TR' ? 'Temayı Değiştir (Açık/Koyu)' : 'Toggle Theme (Light/Dark)',
+                    name: currentLanguage === 'TR' ? 'Temayı Değiştir' : 'Change Theme',
                     icon: 'fa-circle-half-stroke',
                     shortcut: '',
                     action: () => {
-                        const themeToggle = document.getElementById('theme-toggle');
-                        if (themeToggle) {
-                            themeToggle.checked = !themeToggle.checked;
-                            themeToggle.dispatchEvent(new Event('change'));
-                        }
+                        const themeBtn = document.getElementById('theme-btn');
+                        if (themeBtn) themeBtn.click();
                     }
                 },
                 {
@@ -3786,7 +3788,7 @@ function showQRCodeModal() {
         if (e.target === modal) modal.remove();
     });
 
-    const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(currentEmail)}`;
+    const qrUrl = `https://api.qrserver.com/v5.1/create-qr-code/?size=250x250&data=${encodeURIComponent(currentEmail)}`;
     const isTr = currentLanguage === 'TR';
 
     modal.innerHTML = `

@@ -5,9 +5,9 @@
 <br />
 
 [![Version](https://img.shields.io/badge/version-5.0-D4FF3F?style=for-the-badge&labelColor=0C0D10)](#-changelog)
-[![Live](https://img.shields.io/website?url=https%3A%2F%2Fmehmetkahya0.github.io%2Ftemp-mail%2F&style=for-the-badge&label=live&labelColor=0C0D10&up_color=7CF5C8)](https://mehmetkahya0.github.io/temp-mail/)
+[![Live](https://img.shields.io/website?url=https%3A%2F%2Fam-abdulmueed.me%2Ftemp-mail%2F&style=for-the-badge&label=live&labelColor=0C0D10&up_color=7CF5C8)](https://am-abdulmueed.me/temp-mail/)
 [![PWA](https://img.shields.io/badge/PWA-installable-A99BFF?style=for-the-badge&logo=pwa&logoColor=white&labelColor=0C0D10)](#-installable-pwa)
-[![License](https://img.shields.io/github/license/mehmetkahya0/temp-mail?style=for-the-badge&labelColor=0C0D10&color=F2F1EC)](LICENSE)
+[![License](https://img.shields.io/github/license/am-abdulmueed/temp-mail?style=for-the-badge&labelColor=0C0D10&color=F2F1EC)](LICENSE)
 
 ![Vanilla JS](https://img.shields.io/badge/Vanilla_JS-no_framework-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-7CF5C8?style=flat-square)
@@ -15,12 +15,12 @@
 ![i18n](https://img.shields.io/badge/i18n-EN_%7C_TR-111?style=flat-square)
 ![Backend](https://img.shields.io/badge/backend-none-111?style=flat-square)
 ![API](https://img.shields.io/badge/API-Guerrilla_Mail-111?style=flat-square)
-[![Stars](https://img.shields.io/github/stars/mehmetkahya0/temp-mail?style=flat-square&logo=github&color=111)](https://github.com/mehmetkahya0/temp-mail/stargazers)
-[![Forks](https://img.shields.io/github/forks/mehmetkahya0/temp-mail?style=flat-square&logo=github&color=111)](https://github.com/mehmetkahya0/temp-mail/network/members)
-[![Issues](https://img.shields.io/github/issues/mehmetkahya0/temp-mail?style=flat-square&color=111)](https://github.com/mehmetkahya0/temp-mail/issues)
-[![Last commit](https://img.shields.io/github/last-commit/mehmetkahya0/temp-mail?style=flat-square&color=111)](https://github.com/mehmetkahya0/temp-mail/commits/main)
+[![Stars](https://img.shields.io/github/stars/am-abdulmueed/temp-mail?style=flat-square&logo=github&color=111)](https://github.com/am-abdulmueed/temp-mail/stargazers)
+[![Forks](https://img.shields.io/github/forks/am-abdulmueed/temp-mail?style=flat-square&logo=github&color=111)](https://github.com/am-abdulmueed/temp-mail/network/members)
+[![Issues](https://img.shields.io/github/issues/am-abdulmueed/temp-mail?style=flat-square&color=111)](https://github.com/am-abdulmueed/temp-mail/issues)
+[![Last commit](https://img.shields.io/github/last-commit/am-abdulmueed/temp-mail?style=flat-square&color=111)](https://github.com/am-abdulmueed/temp-mail/commits/main)
 
-### **[🚀 Open the app](https://mehmetkahya0.github.io/temp-mail/)** &nbsp;·&nbsp; [🐞 Report a bug](https://github.com/mehmetkahya0/temp-mail/issues) &nbsp;·&nbsp; [💡 Request a feature](https://github.com/mehmetkahya0/temp-mail/issues)
+### **[🚀 Open the app](https://am-abdulmueed.me/temp-mail/)** &nbsp;·&nbsp; [🐞 Report a bug](https://github.com/am-abdulmueed/temp-mail/issues) &nbsp;·&nbsp; [💡 Request a feature](https://github.com/am-abdulmueed/temp-mail/issues)
 
 </div>
 
@@ -211,7 +211,7 @@ V5 is built around one observation: **people open a temporary inbox to get a cod
 ## 🚀 Quick start
 
 ```bash
-git clone https://github.com/mehmetkahya0/temp-mail.git
+git clone https://github.com/am-abdulmueed/temp-mail.git
 cd temp-mail
 
 # any static server bound to 127.0.0.1
@@ -499,7 +499,7 @@ Your last **20** addresses are kept (newest first). Open the list with the clock
 | Group | Commands |
 |---|---|
 | **Action** | Copy email address · Refresh inbox · Add new mailbox tab · Copy latest code · Install app *(when the browser offers it)* |
-| **Settings** | Toggle theme · Toggle language · Enable desktop notifications · Always load / block remote images |
+| **Settings** | Change theme · Toggle language · Enable desktop notifications · Always load / block remote images |
 | **Navigation** | Address history · Focus inbox search · Show keyboard shortcuts |
 
 <br />
@@ -517,7 +517,23 @@ Your last **20** addresses are kept (newest first). Open the list with the clock
   </tr>
 </table>
 
-The theme follows your system on first visit, can be switched from the sun/moon toggle or the palette, and is applied **before the first paint** — no white flash.
+The palette button in the nav opens a **theme picker** with **11 themes** — each swatch previews its two accent colours:
+
+| Theme | Scheme | Accent |
+|---|:---:|---|
+| **System** | auto | Follows `prefers-color-scheme` |
+| **Light** | light | Lime on warm paper |
+| **Dark** *(default)* | dark | Electric lime on OLED black |
+| **Midnight** | dark | Periwinkle on deep navy |
+| **Ocean** | dark | Teal on abyss |
+| **Sunset** | dark | Amber on ember |
+| **Forest** | dark | Green on pine |
+| **Rose** | dark | Rose on plum |
+| **Mono** | dark | Greyscale |
+| **Paper** | light | Rust on cream |
+| **Mint** | light | Emerald on white |
+
+The choice is remembered in `localStorage`, applied **before the first paint** (no white flash) and also reachable from the command palette (*Change Theme*). Each theme only re-tints the design tokens, so every surface, glow and gradient adapts instantly.
 
 <br />
 
@@ -580,7 +596,7 @@ The installed app has a **New address** shortcut (long-press / right-click the i
 
 ## 🗣️ Languages
 
-The whole interface ships in **English** and **Turkish** — **173 strings each**, fully paired. English is the default; the language button in the nav or the command palette switches it and the choice is remembered.
+The whole interface ships in **English** and **Turkish** — **178 strings each**, fully paired. English is the default; the language button in the nav or the command palette switches it and the choice is remembered.
 
 | What changes | How |
 |---|---|
@@ -602,20 +618,20 @@ The whole interface ships in **English** and **Turkish** — **173 strings each*
 
 ```text
 temp-mail/
-├── index.html              690  app shell, CSP, SEO / Open Graph meta, welcome tour, FAB
+├── index.html              756  app shell, CSP, SEO / Open Graph meta, theme picker, welcome tour, FAB
 ├── manifest.json            42  PWA manifest (icons, shortcut)
 ├── sw.js                    77  service worker — network-first app-shell cache
 ├── css/
-│   └── style.css          1870  "Obsidian Signal" tokens, layout, responsive, motion, print
+│   └── style.css          2468  "Obsidian Signal" tokens, 11 themes, layout, responsive, motion, V6 polish, print
 ├── js/
-│   ├── api.js             3615  the app: 101 functions, EN/TR strings, all features
+│   ├── api.js             4228  the app: 121 functions, EN/TR strings, all features
 │   ├── config.js            67  frozen CONFIG (API base, keys, domains, timeouts)
-│   ├── theme.js             45  dark / light, system preference, theme-color meta
-│   ├── guard.js             28  domain guard (runs before anything else)
+│   ├── theme.js            131  multi-theme picker (11 themes), swatches, system preference, theme-color meta
+│   ├── guard.js             29  domain guard (runs before anything else)
 │   └── watchdog.js          31  runtime re-check of the guard
 ├── privacy/
-│   ├── privacy.html         85  privacy policy page
-│   └── privacy.css         268
+│   ├── privacy.html         95  privacy policy page
+│   └── privacy.css         270
 ├── images/
 │   ├── icon-192.png · icon-512.png · app-icon.svg · temp-mail-icon.png
 │   └── readme/             14  screenshots + banner used in this README
@@ -630,8 +646,8 @@ temp-mail/
 xychart-beta horizontal
     title "Lines of code per file"
     x-axis ["api.js", "style.css", "index.html", "privacy.css", "privacy.html", "sw.js", "config.js", "theme.js", "manifest.json", "watchdog.js", "guard.js"]
-    y-axis "Lines" 0 --> 3800
-    bar [3615, 1870, 690, 268, 85, 77, 67, 45, 42, 31, 28]
+    y-axis "Lines" 0 --> 4500
+    bar [4228, 2468, 756, 270, 95, 77, 67, 131, 42, 31, 29]
 ```
 
 <br />
@@ -923,6 +939,10 @@ TempMail stores **only** what it needs, **only** in your browser. Clearing site 
 
 Cards use a **double-bezel** build: an outer tray (`--shell`) with a hairline ring around an inner core (`--core`) with a top highlight, using concentric radii (`--r-shell` / `--r-core`). Only `transform` and `opacity` are animated.
 
+The last section of `style.css` is a **"V6 — Ultra premium polish"** layer: an ambient aurora sweep, a gradient rim on every bezel that lights up under the cursor (`--mx` / `--my`), a gradient rim on the nav island, an animated headline sheen, a light-sweep on primary buttons and lift-on-hover icon buttons. It is written purely against the theme tokens, so all 11 themes pick it up automatically.
+
+Schemes are split from themes: an element carries `data-theme` (which palette) **and** `data-scheme` (`light` / `dark`), so the light palettes — Light, Paper and Mint — share the same light-mode overrides without being tied to a single theme name.
+
 <br />
 
 ## ♿ Accessibility
@@ -965,11 +985,11 @@ TempMail targets current evergreen browsers. Key platform features it relies on:
 ```mermaid
 pie showData
     title Source lines by file
-    "api.js" : 3615
-    "style.css" : 1870
-    "index.html" : 690
+    "api.js" : 4228
+    "style.css" : 2468
+    "index.html" : 756
     "sw.js" : 77
-    "config / theme / guard / watchdog" : 171
+    "config / theme / guard / watchdog" : 258
 ```
 
 </td>
@@ -989,8 +1009,9 @@ xychart-beta
 
 | Metric | Value |
 |---|---|
-| Functions in `api.js` | **101** |
-| Translation keys | **173** per language (EN = TR, fully paired) |
+| Functions in `api.js` | **121** |
+| Translation keys | **178** per language (EN = TR, fully paired) |
+| Themes | **11** (System + 10 palettes) |
 | README screenshots | **14**, captured from the real app |
 | Runtime dependencies | **0** (Font Awesome, fonts and confetti via CDN) |
 
@@ -1004,6 +1025,7 @@ timeline
     2026-02 : V3.5 — config & theme refresh
     2026-05 : V4 — multi-mailbox · command palette · smart tags
     2026-10 : V5 — Obsidian Signal · OTP · privacy shield · PWA
+    2026-12 : V5.1 — 11-theme picker · live year · custom domain + SEO · ultra polish
 ```
 
 <br />
@@ -1160,6 +1182,25 @@ No. There is no TempMail server. Mail is fetched directly from Guerrilla Mail; p
 ## 📝 Changelog
 
 <details open>
+<summary><b>V5.1 — December 2026</b></summary>
+
+<br />
+
+**Added**
+- **11-theme picker** — System, Light, Dark, Midnight, Ocean, Sunset, Forest, Rose, Mono, Paper and Mint — opened from the palette button in the nav, each entry showing a live two-colour swatch
+- **Change Theme** action in the command palette
+- Live copyright year in the footer, read from the system clock so it is never stale
+
+**Changed**
+- SEO refresh — canonical URL, Open Graph, Twitter Card and JSON-LD now target the new **`am-abdulmueed.me`** domain; the domain guard permits the new host
+- Light mode is now driven by `data-scheme` instead of `data-theme`, so the Light, Paper and Mint palettes share one set of light overrides
+- New **"V6 — Ultra premium polish"** design layer — ambient aurora, gradient rims, cursor-follow glow, headline sheen and a button light-sweep
+
+**Fixed**
+- Light-theme overrides were skipped by every palette except the built-in light theme
+</details>
+
+<details>
 <summary><b>V5.0 — October 2026</b></summary>
 
 <br />
@@ -1209,14 +1250,14 @@ Configuration and theme handling refresh.
 ## ⭐ Star history
 
 <div align="center">
-  <a href="https://star-history.com/#mehmetkahya0/temp-mail&Date">
+  <a href="https://star-history.com/#am-abdulmueed/temp-mail&Date">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=mehmetkahya0/temp-mail&type=Date&theme=dark" />
-      <img src="https://api.star-history.com/svg?repos=mehmetkahya0/temp-mail&type=Date" alt="Star history chart" width="680" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=am-abdulmueed/temp-mail&type=Date&theme=dark" />
+      <img src="https://api.star-history.com/svg?repos=am-abdulmueed/temp-mail&type=Date" alt="Star history chart" width="680" />
     </picture>
   </a>
   <br /><br />
-  <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fmehmetkahya0%2Ftemp-mail&label=VISITORS&labelColor=%230C0D10&countColor=%23D4FF3F" alt="Visitors" />
+  <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fam-abdulmueed%2Ftemp-mail&label=VISITORS&labelColor=%230C0D10&countColor=%23D4FF3F" alt="Visitors" />
 </div>
 
 <br />
@@ -1224,16 +1265,15 @@ Configuration and theme handling refresh.
 ## 👤 Author
 
 <div align="center">
-  <a href="https://github.com/mehmetkahya0">
-    <img src="https://github.com/mehmetkahya0.png" width="96" alt="Mehmet Kahya" />
+  <a href="https://github.com/am-abdulmueed">
+    <img src="https://github.com/am-abdulmueed.png" width="96" alt="Abdul Mueed" />
   </a>
   <br />
-  <b>Mehmet Kahya</b>
+  <b>Abdul Mueed</b>
   <br /><br />
 
-[![GitHub](https://img.shields.io/badge/GitHub-121011?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mehmetkahya0)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/mehmet-kahya-0861a4286)
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:mehmetkahyakas5@gmail.com)
+[![GitHub](https://img.shields.io/badge/GitHub-121011?style=for-the-badge&logo=github&logoColor=white)](https://github.com/am-abdulmueed)
+[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:am-abdulmueed5@gmail.com)
 
 </div>
 
@@ -1241,7 +1281,7 @@ Configuration and theme handling refresh.
 
 ## 📜 License & thanks
 
-**Proprietary — all rights reserved.** The source is public to read, not to reuse: no copying, redeploying, modifying or commercial use without the author's written permission. Using the [official site](https://mehmetkahya0.github.io/temp-mail/) is free for everyone. See [LICENSE](LICENSE) and [SECURITY.md](SECURITY.md).
+**Proprietary — all rights reserved.** The source is public to read, not to reuse: no copying, redeploying, modifying or commercial use without the author's written permission. Using the [official site](https://am-abdulmueed.me/temp-mail/) is free for everyone. See [LICENSE](LICENSE) and [SECURITY.md](SECURITY.md).
 
 | Thanks to | For |
 |---|---|

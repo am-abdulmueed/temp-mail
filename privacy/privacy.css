@@ -17,7 +17,8 @@
     --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
   }
   
-  [data-theme="dark"] {
+  [data-theme="dark"],
+  [data-scheme="dark"] {
     --primary-color: #60A5FA;
     --secondary-color: #93C5FD;
     --accent-color: #3B82F6;
